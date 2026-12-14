@@ -239,6 +239,16 @@ header.top a:hover{color:#ff9638;text-shadow:0 0 10px rgba(255,150,56,.35);anima
   .index .state, .stack span, .btn:not(.solid) {animation:none;text-shadow:none}
 }
 
+
+/* Player de áudio discreto */
+.audio-player{position:fixed;right:18px;bottom:18px;z-index:8;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(13,21,34,.96);border:1px solid var(--teal);border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.38);backdrop-filter:blur(8px);max-width:calc(100vw - 28px)}
+.audio-player button{font:600 .82rem var(--mono);color:var(--teal);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.audio-player button:hover{border-color:var(--accent);color:var(--accent)}
+.audio-player label{font: .72rem var(--mono);color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.audio-player input[type=range]{width:76px;accent-color:var(--teal);cursor:pointer}
+.audio-player .audio-state{font: .68rem var(--mono);color:var(--muted);max-width:115px}
+@media(max-width:520px){.audio-player{right:10px;bottom:10px;gap:7px;padding:8px}.audio-player input[type=range]{width:58px}.audio-player .audio-state{display:none}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -507,33 +517,21 @@ assistente | analista júnior | dados | automação
   <section id="demonstracoes">
     <div class="wrap">
       <h2>Demonstrações</h2>
-      <p class="sub">Apresentação em vídeo e demonstrações dos projetos.</p>
-      <div class="video-grid">
-        <article class="video-card">
-          <video controls preload="metadata" playsinline>
-            <source src="assets/apresentacao-portfolio.mp4" type="video/mp4">
-            Seu navegador não oferece suporte à reprodução deste vídeo.
-          </video>
-          <div class="video-info">
-            <span class="mono">APRESENTAÇÃO · 78 SEGUNDOS</span>
-            <h3>Apresentação do portfólio</h3>
-            <p>Vídeo de apresentação profissional com identidade tecnológica e elemento visual de robô.</p>
-          </div>
-        </article>
-        <article class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/W8dG-x2HA6c" title="Demonstração: cadastro e manipulação de dados" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=W8dG-x2HA6c" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
+      <p class="sub">Demonstrações práticas dos projetos.</p>
+      <div class="video-grid"><article class="video-card">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/W8dG-x2HA6c" title="Demonstração: cadastro e manipulação de dados" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=W8dG-x2HA6c" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
           <div class="video-info"><span class="mono">PYTHON · DADOS</span><h3>Cadastro e manipulação de dados</h3><p>Interface de cadastro de produtos e interação com a aplicação.</p></div>
         </article>
         <article class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Hp4XB6JA_uA" title="Demonstração: automação de login" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=Hp4XB6JA_uA" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Hp4XB6JA_uA" title="Demonstração: automação de login" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=Hp4XB6JA_uA" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
           <div class="video-info"><span class="mono">PYTHON · PYAUTOGUI</span><h3>Robô de login automático</h3><p>Automação de acesso a uma plataforma web por interação com a interface.</p></div>
         </article>
         <article class="video-card">
-          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/6m1gOgzwNYA" title="Demonstração: jogo Desvie dos Carrinhos" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=6m1gOgzwNYA" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/6m1gOgzwNYA" title="Demonstração: jogo Desvie dos Carrinhos" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=6m1gOgzwNYA" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
           <div class="video-info"><span class="mono">PYTHON · PYGAME</span><h3>Desvie dos Carrinhos!</h3><p>Demonstração do jogo desenvolvido em Python.</p></div>
         </article>
       </div>
-      <p class="video-note mono">Os vídeos não iniciam automaticamente. Se uma demonstração incorporada não carregar, use “Abrir no YouTube”. Para o vídeo de apresentação, mantenha a pasta assets junto deste arquivo ao publicar o portfólio.</p>
+      <p class="video-note mono">Se uma demonstração incorporada não carregar, use “Abrir no YouTube”.</p>
     </div>
   </section>
 
@@ -581,5 +579,53 @@ assistente | analista júnior | dados | automação
 <footer>
   <div class="wrap mono">Varlei Vazquez Rueda · Santo André, SP · atualizado em dezembro de 2026</div>
 </footer>
+
+<div class="audio-player" role="region" aria-label="Música de fundo">
+  <button id="audio-toggle" type="button" aria-pressed="false">Reproduzir música</button>
+  <label for="audio-volume">VOL <input id="audio-volume" type="range" min="0" max="100" value="30"></label>
+  <span class="audio-state" id="audio-state" aria-live="polite">Volume 30%</span>
+  <audio id="background-audio" preload="auto">
+    <source src="assets/romeo-rivulet-piano.mp3" type="audio/mpeg">
+    Seu navegador não oferece suporte a áudio HTML5.
+  </audio>
+</div>
+<script>
+(() => {
+  const audio = document.getElementById('background-audio');
+  const toggle = document.getElementById('audio-toggle');
+  const volume = document.getElementById('audio-volume');
+  const state = document.getElementById('audio-state');
+  if (!audio || !toggle || !volume || !state) return;
+
+  audio.volume = 0.30;
+  const sync = () => {
+    const playing = !audio.paused;
+    toggle.textContent = playing ? 'Pausar música' : 'Reproduzir música';
+    toggle.setAttribute('aria-pressed', String(playing));
+  };
+  const start = async () => {
+    try {
+      await audio.play();
+      state.textContent = `Reproduzindo · ${volume.value}%`;
+    } catch (error) {
+      state.textContent = 'Toque para iniciar';
+    }
+    sync();
+  };
+  toggle.addEventListener('click', async () => {
+    if (audio.paused) await start();
+    else { audio.pause(); state.textContent = `Pausada · ${volume.value}%`; sync(); }
+  });
+  volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value) / 100;
+    state.textContent = `${volume.value}%`;
+  });
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  // Tenta iniciar automaticamente; navegadores podem exigir interação do visitante.
+  start();
+})();
+</script>
+
 </body>
 </html>
