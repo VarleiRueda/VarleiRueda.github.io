@@ -292,8 +292,8 @@ header.top a:hover{color:#ff9638;text-shadow:0 0 10px rgba(255,150,56,.35);anima
       </div>
       <div class="facts mono">
         <span class="chip"><b>2.100 h</b> graduação</span>
-        <span class="chip"><b>426 h</b> formação complementar</span>
-        <span class="chip"><b>56</b> certificados</span>
+        <span class="chip"><b>428 h</b> formação complementar</span>
+        <span class="chip"><b>57</b> certificados</span>
       </div>
     </div>
     <div class="term" aria-label="Resumo profissional em formato de terminal">
@@ -348,6 +348,12 @@ assistente | analista júnior | dados | automação
           <h3>Proteção de sistemas e dados</h3>
           <p>Fundamentos de redes, Linux, máquinas virtuais, controle de acesso, mitigação de riscos, segurança em projetos com IA e riscos da migração para a nuvem.</p>
         </article>
+        <article class="card sec">
+          <span class="mono">ESTUDO EDUCACIONAL · DOCUMENTAÇÃO</span>
+          <h3>Ransomware e Keylogger em Python</h3>
+          <p>Estudo conceitual e defensivo sobre funcionamento, indicadores de comprometimento, mitigação e prevenção. A documentação não contém código funcional de ataque.</p>
+          <p style="margin-top:12px"><a href="assets/documentacao/estudo-malwares-python.md" target="_blank" rel="noopener noreferrer">Consultar documentação do estudo</a></p>
+        </article>
       </div>
     </div>
   </section>
@@ -355,7 +361,7 @@ assistente | analista júnior | dados | automação
   <section id="certificados">
     <div class="wrap">
       <h2>Certificados e formação complementar</h2>
-      <p class="sub">56 certificados e 426 horas de formação complementar. Abaixo, os certificados selecionados, com destaque para as formações recentes em cibersegurança.</p>
+      <p class="sub">57 certificados e 428 horas de formação complementar. Abaixo, os certificados selecionados, com destaque para as formações recentes em cibersegurança.</p>
 
       <h3 class="group">Cibersegurança · DIO</h3>
       <ul class="certs hl">
@@ -364,6 +370,7 @@ assistente | analista júnior | dados | automação
         <li><strong>Pós-Exploração em Sistemas Comprometidos</strong><span class="meta">2 h · 11/12/2026</span><span class="org">Digital Innovation One · Código 9WJGHGVR</span></li>
         <li><strong>Man in the Middle: Ataques e Mitigações</strong><span class="meta">1 h · 11/12/2026</span><span class="org">Digital Innovation One · Código 5VOFLWKG</span></li>
         <li><strong>Simulando um Malware de Captura de Dados Simples em Python e Aprendendo a se Proteger</strong><span class="meta">3 h · 14/12/2026</span><span class="org">Digital Innovation One · Código 2OE5XIIP · <a href="assets/certificados/certificado-malware-python-dio.pdf" target="_blank" rel="noopener noreferrer">Visualizar certificado (PDF)</a></span></li>
+        <li><strong>GuardAI: Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades</strong><span class="meta">2 h · 17/12/2026</span><span class="org">Digital Innovation One · Código WW7BAA10 · <a href="assets/certificados/certificado-guardai-dio.pdf" target="_blank" rel="noopener noreferrer">Visualizar certificado (PDF)</a></span></li>
       </ul>
 
       <div class="twocol">
@@ -579,21 +586,57 @@ assistente | analista júnior | dados | automação
 
 <aside class="music-player" aria-label="Reprodutor de música de fundo">
   <div class="music-label">Trilha sonora · Piano</div>
-  <audio id="background-audio" controls preload="metadata">
+  <audio id="background-audio" controls preload="metadata" playsinline>
     <source src="assets/leberch-piano-627002.mp3" type="audio/mpeg">
     Seu navegador não suporta reprodução de áudio.
   </audio>
-  <p id="music-status" class="music-status" aria-live="polite">Volume inicial: 30%</p>
+  <button id="music-start" class="music-start" type="button">Iniciar música</button>
+  <p id="music-status" class="music-status" aria-live="polite">Tentando iniciar · se o navegador bloquear, toque em “Iniciar música”.</p>
 </aside>
 <style>
-.music-player{position:fixed;right:18px;bottom:18px;z-index:1000;width:min(330px,calc(100vw - 36px));padding:12px 14px;background:rgba(8,17,29,.96);border:1px solid var(--teal);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.music-player{position:fixed;right:18px;bottom:18px;z-index:1000;width:min(330px,calc(100vw - 36px));padding:12px 14px;background:rgba(8,17,29,.96);border:1px solid var(--teal);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .music-label{font: .76rem var(--mono);color:var(--teal);margin-bottom:7px;letter-spacing:.04em}
-.music-player audio{display:block;width:100%;height:36px}
+.music-player audio{display:block;width:100%;height:40px;max-width:100%}
+.music-start{display:block;margin-top:8px;min-height:44px;padding:8px 14px;border:1px solid var(--teal);border-radius:6px;background:var(--bg2);color:var(--teal);font:600 .82rem var(--display);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.music-start:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .music-status{margin:5px 0 0;font: .7rem var(--mono);color:var(--muted)}
-@media(max-width:520px){.music-player{right:10px;bottom:10px;width:calc(100vw - 20px)}}
+@media(max-width:520px){.music-player{right:10px;bottom:10px;width:calc(100vw - 20px);padding:10px 12px}.music-player audio{height:44px}}
+@media(prefers-reduced-motion:reduce){.music-player{scroll-behavior:auto}}
 </style>
 <script>
-(()=>{const audio=document.getElementById('background-audio');const status=document.getElementById('music-status');if(!audio)return;audio.volume=.30;const attempt=audio.play();if(attempt&&typeof attempt.catch==='function'){attempt.then(()=>{status.textContent='Reprodução ativa · volume 30%';}).catch(()=>{status.textContent='Toque em reproduzir para iniciar · volume 30%';});}audio.addEventListener('volumechange',()=>{status.textContent='Volume '+Math.round(audio.volume*100)+'%';});})();
+(()=>{
+  const audio=document.getElementById('background-audio');
+  const status=document.getElementById('music-status');
+  const start=document.getElementById('music-start');
+  if(!audio||!status||!start)return;
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // 30% é aplicado quando o navegador permite controle programático de volume.
+  try{audio.volume=0.30;}catch(e){}
+  const updateStatus=()=>{
+    if(!audio.paused){
+      status.textContent=isIOS?'Reprodução ativa · volume ajustável pelo aparelho':'Reprodução ativa · volume 30% (ajustável no controle)';
+      start.textContent='Música em reprodução';
+    }
+  };
+  const playFromGesture=()=>{
+    const result=audio.play();
+    if(result&&typeof result.then==='function'){
+      result.then(updateStatus).catch(()=>{status.textContent='O navegador bloqueou a reprodução. Use os controles de áudio para iniciar.';});
+    }
+  };
+  // Autoplay é apenas uma tentativa: Safari/iOS e navegadores móveis podem exigir toque explícito.
+  const attempt=audio.play();
+  if(attempt&&typeof attempt.then==='function'){
+    attempt.then(updateStatus).catch(()=>{status.textContent=isIOS?'No iPhone/iPad, toque em “Iniciar música” para reproduzir. O volume é controlado pelo aparelho.':'Toque em “Iniciar música” ou no botão de reprodução do áudio.';});
+  }
+  start.addEventListener('click',playFromGesture);
+  audio.addEventListener('play',updateStatus);
+  audio.addEventListener('pause',()=>{start.textContent='Iniciar música';status.textContent='Música pausada.';});
+  audio.addEventListener('error',()=>{status.textContent='Não foi possível carregar o áudio. Verifique o arquivo e a conexão.';});
+  audio.addEventListener('volumechange',()=>{
+    if(!isIOS)status.textContent='Volume '+Math.round(audio.volume*100)+'%';
+  });
+})();
 </script>
 
 </body>
