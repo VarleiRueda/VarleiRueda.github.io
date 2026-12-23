@@ -587,7 +587,7 @@ assistente | analista júnior | dados | automação
 <aside class="music-player" aria-label="Reprodutor de música de fundo">
   <div class="music-label">Trilha sonora · Piano</div>
   <audio id="background-audio" controls preload="metadata" playsinline>
-    <source src="assets/leberch-piano-627002.mp3" type="audio/mpeg">
+    <source src="./assets/leberch-piano-627002.mp3" type="audio/mpeg">
     Seu navegador não suporta reprodução de áudio.
   </audio>
   <button id="music-start" class="music-start" type="button">Iniciar música</button>
@@ -609,33 +609,73 @@ assistente | analista júnior | dados | automação
   const status=document.getElementById('music-status');
   const start=document.getElementById('music-start');
   if(!audio||!status||!start)return;
-  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  // 30% é aplicado quando o navegador permite controle programático de volume.
+
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const source='./assets/leberch-piano-627002.mp3';
+  const formatTime=(seconds)=>{
+    if(!Number.isFinite(seconds))return 'duração ainda não identificada';
+    const m=Math.floor(seconds/60), s=Math.floor(seconds%60);
+    return `${m}:${String(s).padStart(2,'0')}`;
+  };
+
+  // O volume programático é ignorado por alguns dispositivos Apple; nesses casos,
+  // o volume permanece sob controle físico/do sistema e do próprio aparelho.
   try{audio.volume=0.30;}catch(e){}
-  const updateStatus=()=>{
-    if(!audio.paused){
-      status.textContent=isIOS?'Reprodução ativa · volume ajustável pelo aparelho':'Reprodução ativa · volume 30% (ajustável no controle)';
-      start.textContent='Música em reprodução';
+  audio.muted=false;
+  audio.playsInline=true;
+  audio.preload='metadata';
+
+  const showReady=()=>{
+    status.textContent=`Áudio carregado · ${formatTime(audio.duration)} · toque em Iniciar música se não começar.`;
+  };
+  const updatePlaying=()=>{
+    start.textContent='Música em reprodução';
+    status.textContent=isIOS
+      ? 'Reprodução ativa · volume controlado pelo aparelho.'
+      : `Reprodução ativa · volume ${Math.round(audio.volume*100)}%.`;
+  };
+  const playFromUserGesture=()=>{
+    const promise=audio.play();
+    if(promise&&typeof promise.then==='function'){
+      promise.then(updatePlaying).catch(()=>{
+        status.textContent='Não foi possível iniciar. Verifique a conexão e tente novamente pelos controles.';
+      });
     }
   };
-  const playFromGesture=()=>{
-    const result=audio.play();
-    if(result&&typeof result.then==='function'){
-      result.then(updateStatus).catch(()=>{status.textContent='O navegador bloqueou a reprodução. Use os controles de áudio para iniciar.';});
-    }
-  };
-  // Autoplay é apenas uma tentativa: Safari/iOS e navegadores móveis podem exigir toque explícito.
+
+  audio.addEventListener('loadedmetadata',showReady);
+  audio.addEventListener('canplay',()=>{
+    if(audio.paused)status.textContent=`Áudio pronto · ${formatTime(audio.duration)} · toque em Iniciar música.`;
+  });
+  audio.addEventListener('play',updatePlaying);
+  audio.addEventListener('pause',()=>{
+    start.textContent='Iniciar música';
+    status.textContent='Música pausada.';
+  });
+  audio.addEventListener('ended',()=>{
+    start.textContent='Reproduzir novamente';
+    status.textContent='Música concluída.';
+  });
+  audio.addEventListener('error',()=>{
+    const code=audio.error?audio.error.code:'desconhecido';
+    status.textContent=`Falha ao carregar o MP3 (código ${code}). Confira se a pasta assets foi publicada junto com index.html.`;
+  });
+  start.addEventListener('click',playFromUserGesture);
+  audio.addEventListener('volumechange',()=>{
+    if(!isIOS&&!audio.paused)status.textContent=`Reprodução ativa · volume ${Math.round(audio.volume*100)}%.`;
+  });
+
+  // Autoplay audível é tentado, mas depende de autorização do navegador.
+  // A reprodução por clique/toque funciona como alternativa acessível.
+  audio.src=source;
+  audio.load();
   const attempt=audio.play();
   if(attempt&&typeof attempt.then==='function'){
-    attempt.then(updateStatus).catch(()=>{status.textContent=isIOS?'No iPhone/iPad, toque em “Iniciar música” para reproduzir. O volume é controlado pelo aparelho.':'Toque em “Iniciar música” ou no botão de reprodução do áudio.';});
+    attempt.then(updatePlaying).catch(()=>{
+      status.textContent='Para ouvir, toque em Iniciar música. Alguns navegadores bloqueiam autoplay com som.';
+    });
   }
-  start.addEventListener('click',playFromGesture);
-  audio.addEventListener('play',updateStatus);
-  audio.addEventListener('pause',()=>{start.textContent='Iniciar música';status.textContent='Música pausada.';});
-  audio.addEventListener('error',()=>{status.textContent='Não foi possível carregar o áudio. Verifique o arquivo e a conexão.';});
-  audio.addEventListener('volumechange',()=>{
-    if(!isIOS)status.textContent='Volume '+Math.round(audio.volume*100)+'%';
-  });
 })();
 </script>
 
