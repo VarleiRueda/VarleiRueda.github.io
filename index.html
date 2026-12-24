@@ -240,6 +240,10 @@ header.top a:hover{color:#ff9638;text-shadow:0 0 10px rgba(255,150,56,.35);anima
 }
 
 
+/* Títulos de seção e de grupo com a mesma animação de cores */
+section>.wrap>h2, h3.group {animation:spectrumText 18s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){section>.wrap>h2, h3.group {animation:none;text-shadow:none}}
+
 /* Player de áudio discreto */
 @media(max-width:520px){}
 
